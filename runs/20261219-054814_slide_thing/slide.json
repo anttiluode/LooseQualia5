@@ -1,0 +1,82 @@
+{
+ "slots": [
+  {
+   "role": "light",
+   "a": "golden",
+   "b": "moonlit",
+   "t": 0.0
+  },
+  {
+   "role": "character",
+   "a": "mediation",
+   "b": null,
+   "t": 0.0
+  },
+  {
+   "role": "place",
+   "a": "coastal",
+   "b": "underwater",
+   "t": 0.0
+  },
+  {
+   "role": "thing",
+   "a": "lighthouse",
+   "b": "tagging",
+   "t": 0.0
+  }
+ ],
+ "role": "thing",
+ "seed": 11,
+ "size": 512,
+ "even": true,
+ "painted": 12,
+ "in_between": 33,
+ "t": [
+  0.0,
+  0.25,
+  0.5,
+  0.53125,
+  0.546875,
+  0.5625,
+  0.578125,
+  0.59375,
+  0.625,
+  0.75,
+  0.875,
+  1.0
+ ],
+ "steps": [
+  0.04139107093214989,
+  0.06011228263378143,
+  0.06488800793886185,
+  0.061907537281513214,
+  0.12961304187774658,
+  0.1384555697441101,
+  0.12322388589382172,
+  0.06592399626970291,
+  0.05555427819490433,
+  0.06780266016721725,
+  0.025671040639281273
+ ],
+ "biggest_step_share": 0.16590578088604946,
+ "concept_distance": 1.014339566230774,
+ "destination_rank": 0.20314368699812063,
+ "picture_change": 0.23428380489349365,
+ "picture_path": 0.8345433715730906,
+ "labels": [
+  "golden \u00b7 mediation \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 mediation \u00b7 coastal \u00b7 lighthouse\u2192tagging 0.25",
+  "golden \u00b7 mediation \u00b7 coastal \u00b7 lighthouse\u2192tagging 0.50",
+  "golden \u00b7 mediation \u00b7 coastal \u00b7 lighthouse\u2192tagging 0.53",
+  "golden \u00b7 mediation \u00b7 coastal \u00b7 lighthouse\u2192tagging 0.55",
+  "golden \u00b7 mediation \u00b7 coastal \u00b7 lighthouse\u2192tagging 0.56",
+  "golden \u00b7 mediation \u00b7 coastal \u00b7 lighthouse\u2192tagging 0.58",
+  "golden \u00b7 mediation \u00b7 coastal \u00b7 lighthouse\u2192tagging 0.59",
+  "golden \u00b7 mediation \u00b7 coastal \u00b7 lighthouse\u2192tagging 0.62",
+  "golden \u00b7 mediation \u00b7 coastal \u00b7 lighthouse\u2192tagging 0.75",
+  "golden \u00b7 mediation \u00b7 coastal \u00b7 lighthouse\u2192tagging 0.88",
+  "golden \u00b7 mediation \u00b7 coastal \u00b7 tagging"
+ ],
+ "seconds_painting": 99.7,
+ "seconds": 107.0
+}

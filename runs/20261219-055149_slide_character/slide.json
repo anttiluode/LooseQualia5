@@ -1,0 +1,82 @@
+{
+ "slots": [
+  {
+   "role": "light",
+   "a": "again",
+   "b": null,
+   "t": 0.0
+  },
+  {
+   "role": "character",
+   "a": "mediation",
+   "b": "bead",
+   "t": 0.0
+  },
+  {
+   "role": "place",
+   "a": "coastal",
+   "b": "underwater",
+   "t": 0.0
+  },
+  {
+   "role": "thing",
+   "a": "tagging",
+   "b": null,
+   "t": 0.0
+  }
+ ],
+ "role": "character",
+ "seed": 11,
+ "size": 512,
+ "even": true,
+ "painted": 12,
+ "in_between": 33,
+ "t": [
+  0.0,
+  0.25,
+  0.3125,
+  0.375,
+  0.4375,
+  0.46875,
+  0.5,
+  0.53125,
+  0.5625,
+  0.625,
+  0.75,
+  1.0
+ ],
+ "steps": [
+  0.05885516107082367,
+  0.07338757067918777,
+  0.036173947155475616,
+  0.04899010807275772,
+  0.058833882212638855,
+  0.06452418863773346,
+  0.06749628484249115,
+  0.054911885410547256,
+  0.015322457998991013,
+  0.019577063620090485,
+  0.023870110511779785
+ ],
+ "biggest_step_share": 0.14060466076734737,
+ "concept_distance": 0.8034600615501404,
+ "destination_rank": 0.22586707671279685,
+ "picture_change": 0.1503930240869522,
+ "picture_path": 0.5219426602125168,
+ "labels": [
+  "again \u00b7 mediation \u00b7 coastal \u00b7 tagging",
+  "again \u00b7 mediation\u2192bead 0.25 \u00b7 coastal \u00b7 tagging",
+  "again \u00b7 mediation\u2192bead 0.31 \u00b7 coastal \u00b7 tagging",
+  "again \u00b7 mediation\u2192bead 0.38 \u00b7 coastal \u00b7 tagging",
+  "again \u00b7 mediation\u2192bead 0.44 \u00b7 coastal \u00b7 tagging",
+  "again \u00b7 mediation\u2192bead 0.47 \u00b7 coastal \u00b7 tagging",
+  "again \u00b7 mediation\u2192bead 0.50 \u00b7 coastal \u00b7 tagging",
+  "again \u00b7 mediation\u2192bead 0.53 \u00b7 coastal \u00b7 tagging",
+  "again \u00b7 mediation\u2192bead 0.56 \u00b7 coastal \u00b7 tagging",
+  "again \u00b7 mediation\u2192bead 0.62 \u00b7 coastal \u00b7 tagging",
+  "again \u00b7 mediation\u2192bead 0.75 \u00b7 coastal \u00b7 tagging",
+  "again \u00b7 bead \u00b7 coastal \u00b7 tagging"
+ ],
+ "seconds_painting": 76.0,
+ "seconds": 83.0
+}

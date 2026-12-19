@@ -1,0 +1,82 @@
+{
+ "slots": [
+  {
+   "role": "light",
+   "a": "golden",
+   "b": "moonlit",
+   "t": 0.0
+  },
+  {
+   "role": "character",
+   "a": "psychiatric",
+   "b": "mediation",
+   "t": 0.0
+  },
+  {
+   "role": "place",
+   "a": "coastal",
+   "b": "underwater",
+   "t": 0.0
+  },
+  {
+   "role": "thing",
+   "a": "lighthouse",
+   "b": "windmill",
+   "t": 0.0
+  }
+ ],
+ "role": "character",
+ "seed": 11,
+ "size": 512,
+ "even": true,
+ "painted": 12,
+ "in_between": 33,
+ "t": [
+  0.0,
+  0.25,
+  0.375,
+  0.5,
+  0.5625,
+  0.59375,
+  0.625,
+  0.65625,
+  0.6875,
+  0.75,
+  0.875,
+  1.0
+ ],
+ "steps": [
+  0.007148267701268196,
+  0.008852322585880756,
+  0.007710658945143223,
+  0.010205893777310848,
+  0.009068910963833332,
+  0.006200924050062895,
+  0.009720520116388798,
+  0.005433573853224516,
+  0.0083811329677701,
+  0.009875976480543613,
+  0.0063322666101157665
+ ],
+ "biggest_step_share": 0.11476264879938249,
+ "concept_distance": 0.8427769541740417,
+ "destination_rank": 0.14616436015718434,
+ "picture_change": 0.04123760759830475,
+ "picture_path": 0.08893044805154204,
+ "labels": [
+  "golden \u00b7 psychiatric \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 psychiatric\u2192mediation 0.25 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 psychiatric\u2192mediation 0.38 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 psychiatric\u2192mediation 0.50 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 psychiatric\u2192mediation 0.56 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 psychiatric\u2192mediation 0.59 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 psychiatric\u2192mediation 0.62 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 psychiatric\u2192mediation 0.66 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 psychiatric\u2192mediation 0.69 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 psychiatric\u2192mediation 0.75 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 psychiatric\u2192mediation 0.88 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 mediation \u00b7 coastal \u00b7 lighthouse"
+ ],
+ "seconds_painting": 75.9,
+ "seconds": 83.0
+}

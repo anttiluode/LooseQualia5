@@ -1,0 +1,82 @@
+{
+ "slots": [
+  {
+   "role": "light",
+   "a": "golden",
+   "b": "moonlit",
+   "t": 0.0
+  },
+  {
+   "role": "character",
+   "a": "ancient",
+   "b": "psychiatric",
+   "t": 0.0
+  },
+  {
+   "role": "place",
+   "a": "coastal",
+   "b": "underwater",
+   "t": 0.0
+  },
+  {
+   "role": "thing",
+   "a": "lighthouse",
+   "b": "windmill",
+   "t": 0.0
+  }
+ ],
+ "role": "character",
+ "seed": 11,
+ "size": 512,
+ "even": true,
+ "painted": 12,
+ "in_between": 31,
+ "t": [
+  0.0,
+  0.25,
+  0.375,
+  0.5,
+  0.53125,
+  0.5625,
+  0.59375,
+  0.625,
+  0.6875,
+  0.75,
+  0.875,
+  1.0
+ ],
+ "steps": [
+  0.007013661786913872,
+  0.004932597745209932,
+  0.008817147463560104,
+  0.009162240661680698,
+  0.00879246648401022,
+  0.006990967318415642,
+  0.00576363317668438,
+  0.006123196333646774,
+  0.008688782341778278,
+  0.008608926087617874,
+  0.008577438071370125
+ ],
+ "biggest_step_share": 0.10976547966792205,
+ "concept_distance": 0.9867537617683411,
+ "destination_rank": 0.23825388689560908,
+ "picture_change": 0.0349317230284214,
+ "picture_path": 0.0834710574708879,
+ "labels": [
+  "golden \u00b7 ancient \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 ancient\u2192psychiatric 0.25 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 ancient\u2192psychiatric 0.38 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 ancient\u2192psychiatric 0.50 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 ancient\u2192psychiatric 0.53 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 ancient\u2192psychiatric 0.56 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 ancient\u2192psychiatric 0.59 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 ancient\u2192psychiatric 0.62 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 ancient\u2192psychiatric 0.69 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 ancient\u2192psychiatric 0.75 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 ancient\u2192psychiatric 0.88 \u00b7 coastal \u00b7 lighthouse",
+  "golden \u00b7 psychiatric \u00b7 coastal \u00b7 lighthouse"
+ ],
+ "seconds_painting": 88.5,
+ "seconds": 96.0
+}
