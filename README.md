@@ -18,8 +18,34 @@ picture is *of*.
 3. **Gliding slides.** Pictures between painted frames, decoded from straight lines between FLUX's latents.
 4. **Numbers per slide.** Each `slide.json` logs the concept distance and how much the picture changed.
 
-> **Status: not yet run on the 3060.** Everything runs on random tiny models and 11 tests pass. That checks the
-> plumbing only.
+## First results: 5 wander slides (RTX 3060, 512 px, 19 Dec 05:43–05:52)
+
+Built and running: the harvest found **11,706 one-token words**, and destinations come from them by distance.
+
+![every frame of the 5 slides; painted frames outlined](runs/slides_20261219_wander.jpg)
+
+| slide | concept distance | picture change |
+|---|---|---|
+| slot 2: ancient → psychiatric | 0.99 | 0.035 |
+| slot 2: psychiatric → mediation | 0.84 | 0.041 |
+| slot 4: lighthouse → tagging | 1.01 | **0.234** |
+| slot 1: golden → again | 0.95 | 0.164 |
+| slot 2: mediation → bead | 0.80 | 0.150 |
+
+- **How far a word is in Qwen's space says little about how much the picture changes.** All five destinations
+  were about equally far (0.80–1.01, the default middle ring), but the picture changed between 0.035 and 0.234.
+- **Abstract words barely paint.** *psychiatric* and *mediation* left the golden lighthouse untouched; *bead*
+  moved it at once.
+- **The last slot changes what the picture is of.** *lighthouse → tagging* sank the lighthouse, and a person
+  tagging fish on the rocks walked in. That's the biggest change of the five, fitting slot 4 seeing the other
+  three.
+- **In-betweens** are smooth where the scene keeps its layout. Where the whole scene changes they look like double
+  exposures, because a straight line between two different scenes' latents is about a crossfade. They are still
+  softer than a hard cut.
+- **Time:** 83–107 s per slide (12 painted + 33 in-between frames).
+
+Five slides are a first look, not proof. The `slide.json` logs will settle the per-slot and abstract-vs-concrete
+patterns after a longer wander.
 
 ```
 python3.13 -m pip install -r requirements.txt
