@@ -99,14 +99,14 @@ class Studio:
                 rank = float((d < dist - 1e-6).mean())
         evenness = max(steps) / max(sum(steps), 1e-9)
         labels = [Slots.label(frame_at(t)) for t in all_t]
-        d = os.path.join(self.runs, time.strftime('%Y%m%d-%H%M%S') + f'_slide_{role}')
+        d = os.path.join(self.runs, time.strftime('%Y%m%d-%H%M%S') + f'_slide_slot{ROLES.index(role) + 1}')
         os.makedirs(d, exist_ok=True)
         for i, (im, p) in enumerate(zip(all_i, painted)):
             im.save(os.path.join(d, f'{i:03d}{"" if p else "_between"}.jpg'), quality=92)
         step_ms = max(40, int(4200 / len(all_i)))
         save_gif(all_i, os.path.join(d, 'slide.gif'), fade=0, step=step_ms)
         mp4 = save_mp4(all_i, os.path.join(d, 'slide.mp4'))
-        info = dict(slots=slots, role=role, seed=seed, size=size, even=even, painted=len(imgs),
+        info = dict(slots=slots, role=role, slot=ROLES.index(role) + 1, seed=seed, size=size, even=even, painted=len(imgs),
                     in_between=len(all_i) - len(imgs), t=ts, steps=steps, biggest_step_share=evenness,
                     concept_distance=dist, destination_rank=rank, picture_change=change(imgs[0], imgs[-1]),
                     picture_path=sum(steps), labels=[Slots.label(frame_at(t)) for t in ts],

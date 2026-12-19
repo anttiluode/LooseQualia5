@@ -40,7 +40,7 @@ box-shadow:0 20px 70px rgba(0,0,0,.6),0 0 0 1px #1a2131 inset}
 .err{color:var(--rose)}
 .note{color:var(--mute);font-size:12px;margin-top:10px;max-width:760px}
 </style></head><body>
-<header><h1>LooseQualia5</h1><span class="sub">four places to put a thought · each slot is a point in Qwen's space, written after block 8 · <span id="banksz"></span></span></header>
+<header><h1>LooseQualia5</h1><span class="sub">four places to put a thought · four free concepts, each a point in Qwen's space, written after block 8 · <span id="banksz"></span></span></header>
 <main>
 <div><div id="cards"></div>
 <div class="ctl"><button class="main" id="paint">Paint</button><button id="wander">Wander</button>
@@ -61,12 +61,14 @@ const START={light:['golden','moonlit',0.0,true],character:['ancient','overgrown
 async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return r.json()}
 function slots(){return P.roles.map(r=>({role:r,a:state[r].a,b:state[r].b,t:state[r].t,on:state[r].on}))}
 function opts(){return{slots:slots(),seed:+$('seed').value,size:+$('size').value,frames:+$('frames').value,even:$('even').checked,smooth:+$('smooth').value}}
+const NAMES={light:'slot 1 · first',character:'slot 2',place:'slot 3',thing:'slot 4 · last · sees the other three'};
+function allWords(){return [...new Set(Object.values(P.palette).flat())].sort()}
 function card(r){const s=state[r];const c=document.createElement('div');c.className='card'+(s.on?'':' off');c.id='card_'+r;
- c.innerHTML=`<div class="top"><span class="role">${r}</span><div class="sw ${s.on?'on':''}"></div></div>
+ c.innerHTML=`<div class="top"><span class="role">${NAMES[r]||r}</span><div class="sw ${s.on?'on':''}"></div></div>
  <div class="row"><input type="text" list="dl_${r}" value="${s.a}"><span class="arrow">→</span><input type="text" list="dl_${r}" value="${s.b}"></div>
  <input type="range" min="0" max="1" step="0.01" value="${s.t}">
  <div class="btns"><button data-k="slide">Slide ▶</button><button data-k="rand">new destination</button><button data-k="swap">⇄</button></div>
- <datalist id="dl_${r}">${P.palette[r].map(w=>`<option value="${w}">`).join('')}</datalist>`;
+ <datalist id="dl_${r}">${allWords().map(w=>`<option value="${w}">`).join('')}</datalist>`;
  const [ia,ib]=c.querySelectorAll('input[type=text]'),rg=c.querySelector('input[type=range]');
  c.querySelector('.sw').onclick=()=>{s.on=!s.on;redraw();paint()};
  ia.onchange=()=>{s.a=ia.value;paint()};ib.onchange=()=>{s.b=ib.value;if(s.t>0)paint()};rg.onchange=()=>{s.t=+rg.value;paint()};
@@ -76,7 +78,7 @@ function card(r){const s=state[r];const c=document.createElement('div');c.classN
 function redraw(){$('cards').innerHTML='';P.roles.forEach(r=>$('cards').append(card(r)))}
 const recent=[];async function dest(r){const s=state[r];if($('big').checked&&P.bank){const n=await api('/api/next',{a:s.a,strange:+$('strange').value,avoid:recent.slice(-30)});
  if(!n.error){recent.push(n.word);lastPick=n;return n.word}}return pick(r,s.a)}
-let lastPick=null;function pick(r,not){const p=P.palette[r].filter(w=>w!==not);return p[Math.floor(Math.random()*p.length)]}
+let lastPick=null;function pick(r,not){const p=allWords().filter(w=>w!==not);return p[Math.floor(Math.random()*p.length)]}
 function busy(on,msg){$('busy').textContent=msg||'painting…';$('busy').classList.toggle('show',on)}
 let fadeMs=450;function show(src){const a=$('A'),b=$('B');a.style.transition=b.style.transition=`opacity ${fadeMs}ms linear`;const on=a.classList.contains('on')?a:b,off=on===a?b:a;
  off.onload=()=>{off.classList.add('on');on.classList.remove('on')};off.src=src}
@@ -89,7 +91,7 @@ let res_dt=420;function play(frames,labels,loops,stat){stop();res_dt=Math.max(45
  return new Promise(res=>{playing=setInterval(()=>{if(loops<=0&&i===frames.length-1){clearInterval(playing);playing=null;show(frames.at(-1));caption(labels.at(-1),stat||'');setTimeout(()=>fadeMs=450,fadeMs+50);res();return}step()},res_dt)})}
 async function slide(r,loops=1){const s=state[r];if(!s.b){s.b=await dest(r);redraw()}s.t=0;
  document.querySelectorAll('.card').forEach(c=>c.classList.remove('live'));$('card_'+r).classList.add('live');
- busy(true,`sliding ${r}: ${s.a} → ${s.b}`);const o=opts();const res=await api('/api/slide',{...o,role:r});busy(false);
+ busy(true,`sliding ${NAMES[r]||r}: ${s.a} → ${s.b}`);const o=opts();const res=await api('/api/slide',{...o,role:r});busy(false);
  if(res.error){$('cap').innerHTML=`<span class="err">${res.error}</span>`;return false}
  const a=document.createElement('a');a.href=res.gif;a.target='_blank';a.innerHTML=`<img src="${res.frames[Math.floor(res.frames.length/2)]}" title="${res.labels[0]} → ${res.labels.at(-1)} · distance ${res.concept_distance}">`;$('reel').prepend(a);
  const stat=`${res.painted.filter(x=>x).length} painted + ${res.painted.filter(x=>!x).length} in between · concept distance ${res.concept_distance}${res.destination_rank==null?'':' (nearer than '+Math.round(100*(1-res.destination_rank))+'% of words)'} · picture change ${res.picture_change}`;

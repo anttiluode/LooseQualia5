@@ -5,6 +5,13 @@
 LooseQualia4 gave each part of the picture its own slot ("a photograph of the <light> <character> <place> <thing>"),
 each written after block 8 of Qwen3-4B as a point in its space, and each sliding on its own. LooseQualia5 adds:
 
+**The four slots are free concepts, not roles.** They started as light / character / place / thing, but any
+concept can go in any slot, and destinations from the big list ignore roles. Their position still matters: Qwen
+reads left to right, so slot 4 (last) sees the other three, and slot 1 sees none of them. The page names them
+slot 1–4, every slot's suggestions come from one shared list, and each `slide.json` records which slot slid.
+Splitting `picture_change` by slot across many wander slides will show whether the last slot shapes what the
+picture is *of*.
+
 1. **The big list.** Words harvested from Qwen's own vocabulary, read once at block 8 and cached.
 2. **Destinations by distance.** Wander and "new destination" pick from the big list by how far a word is from
    where the slot rests, set by a strangeness slider.
