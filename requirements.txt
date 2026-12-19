@@ -1,0 +1,12 @@
+# Windows with an NVIDIA card: install the CUDA build of torch first, or you get the CPU one.
+torch>=2.4
+transformers>=4.51
+diffusers>=0.43          # Flux2KleinPipeline
+accelerate
+safetensors
+numpy
+Pillow
+brotli>=1.2.0            # older versions crash model downloads
+wordfreq                 # the word harvest (words.py)
+better_profanity         # the word harvest's profanity check
+opencv-python            # optional: MP4s of each slide next to the GIF
