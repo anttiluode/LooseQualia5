@@ -1,5 +1,7 @@
 # LooseQualia5
 
+![pic](pic.png)
+
 **Four places to put a thought, and about 13,000 words to wander through.**
 
 LooseQualia4 gave each part of the picture its own slot ("a photograph of the <light> <character> <place> <thing>"),
